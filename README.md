@@ -9,19 +9,30 @@ Implementacion orientada a objetos en **C++17**, con interfaz de consola y prueb
 
 ## Compilacion y ejecucion
 
-Requisitos: compilador con C++17 (g++ 9+, clang o MSVC) y CMake 3.14+. Google Test se descarga solo.
+Requisitos: compilador con C++17 (g++ 9+, clang o MSVC) y CMake 3.14+. Google Test se descarga solo la primera vez (hace falta internet).
 
 ```sh
 cmake -S . -B build
 cmake --build build
-./build/sg-cict            # Linux/macOS   (en Windows: build\sg-cict.exe o build\Debug\sg-cict.exe)
-./build/sg-cict --demo     # arranca con datos de demostracion ya cargados
+./build/sg-cict --demo                 # Linux/macOS
+.\build\sg-cict.exe --demo             # Windows con MinGW/Ninja
+.\build\Debug\sg-cict.exe --demo       # Windows con Visual Studio
 ```
 
 ## Pruebas
 
 ```sh
 cd build && ctest --output-on-failure      # o bien ./sgcict_tests
+
+Con Visual Studio: `ctest -C Debug --output-on-failure`.
+
+Si en Windows falla la descarga de Google Test por el certificado SSL, ejecutar en PowerShell desde la raiz del proyecto:
+
+```powershell
+Invoke-WebRequest -UseBasicParsing https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip -OutFile "$env:USERPROFILE\Downloads\googletest.zip"
+Expand-Archive "$env:USERPROFILE\Downloads\googletest.zip" -DestinationPath "$env:USERPROFILE\Downloads"
+$gt = "$env:USERPROFILE\Downloads\googletest-1.14.0" -replace '\\','/'
+cmake -S . -B build "-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=$gt"
 ```
 
 ## Estructura
