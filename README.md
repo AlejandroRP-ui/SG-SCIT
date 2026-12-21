@@ -4,7 +4,7 @@ Sistema de gestion de equipos analiticos y laboratorios del CICT (Ingenieria del
 Implementacion orientada a objetos en **C++17**, con interfaz de consola y pruebas unitarias con **Google Test**.
 
 - Tablero YouTrack: https://carlospascual.youtrack.cloud/projects/SPR
-- Video tutorial: _(pendiente: enlace)_
+- Video tutorial: https://drive.google.com/file/d/180r6qXW1STbFatdHLF4zILOyNlfR8M3a/view?usp=sharing
 - Manual Tecnico y Manual de Usuario: _(se entregan en Moodle)_
 
 ## Compilacion y ejecucion
