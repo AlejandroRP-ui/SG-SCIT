@@ -34,6 +34,7 @@ Expand-Archive "$env:USERPROFILE\Downloads\googletest.zip" -DestinationPath "$en
 $gt = "$env:USERPROFILE\Downloads\googletest-1.14.0" -replace '\\','/'
 cmake -S . -B build "-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=$gt"
 ```
+```
 
 ## Estructura
 
