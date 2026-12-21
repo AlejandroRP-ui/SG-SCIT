@@ -23,6 +23,7 @@ cmake --build build
 
 ```sh
 cd build && ctest --output-on-failure      # o bien ./sgcict_tests
+```
 
 Con Visual Studio: `ctest -C Debug --output-on-failure`.
 
